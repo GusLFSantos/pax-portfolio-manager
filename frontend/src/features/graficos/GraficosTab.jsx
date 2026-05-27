@@ -90,14 +90,8 @@ export default function GraficosTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
-      {/* ── Charts row with stat card top-left ───────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr 1fr', gap: '1.25rem', alignItems: 'start' }}>
-
-        {/* ── Stat card ── */}
-        <div className="stat-card" style={{ padding: '1.25rem 1rem', height: 'auto' }}>
-          <span className="stat-label">Patrimônio Total</span>
-          <span className="stat-value" style={{ fontSize: '1.5rem' }}>{BRL.format(data.patrimonio_total)}</span>
-        </div>
+      {/* ── Charts row ───────────────────────────────────────────────────── */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', alignItems: 'start' }}>
 
           {/* Bar chart — current snapshot */}
           <div className="chart-panel">
