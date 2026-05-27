@@ -1,10 +1,12 @@
 version: "3"
 services:
   db:
-    image: mongo
-    container_name: petclinic-mongo-container
+    image: mongo:4
+    container_name: pax-mongo-container
     ports:
       - 27017-27019:27017-27019
+    volumes:
+      - mongo-data:/data/db
   rest:
     build: backend
     environment:
@@ -13,11 +15,20 @@ services:
       - 5000:5000
     depends_on:
       - db
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
   web:
     build: frontend
     environment:
-      - REST_HOST=rest
+      - VITE_REST_HOST=rest:5000
     ports:
       - 8080:8080
     depends_on:
       - rest
+    volumes:
+      - ./frontend:/usr/src/app
+      - /usr/src/app/node_modules
+
+volumes:
+  mongo-data:

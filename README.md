@@ -1,23 +1,63 @@
-## Credits
-node-react-petclinic is the merge of https://github.com/arvindmorwal/node-petclinic-rest (backend) and https://github.com/arvindmorwal/react-petclinic (frontend).
+# PAX — Portfolio Manager
 
-A docker compose layer has been added to enable the local execution of the whole application.
+A REST API for tracking investment assets (ativos), contributions (aportes), and currencies (moedas), with a consolidated portfolio report.
+
+## Stack
+
+- **Backend**: Node.js + Express + Mongoose (MongoDB)
+- **Database**: MongoDB 4
+- **Frontend**: React + Redux (work in progress, not included in Docker setup)
 
 ## Getting started
 
+Requires Docker Desktop running.
+
 ```
-docker-compose build
-docker-compose up
+docker-compose up --build --force-recreate
 ```
 
-This application provides CRUD operations on the backend:
+Backend is available at `http://localhost:5000`. MongoDB data is persisted in `./mongo/data`.
 
-- http://localhost:5000/vets
-- http://localhost:5000/pets
-- http://localhost:5000/visits
+## Local development (without Docker)
 
-The UI is available at [http://localhost:8080/](http://localhost:8080/) 
+Start MongoDB separately, then:
 
-## Local development
+```
+cd backend
+npm install
+npm start
+```
 
-Just replicate on your development environment what is done in docker-compose.yml and */Dockerfile for the application tier you want to develop.
+Set `DB_HOST` to point to a non-localhost MongoDB instance. The frontend `REST_HOST` env var controls which backend it targets (defaults to `localhost:5000`).
+
+## API
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/ativos` | List all assets |
+| GET | `/ativos/:ticker` | Get asset by ticker |
+| POST | `/ativos` | Create asset |
+| PATCH | `/ativos/:ticker` | Update asset fields |
+| DELETE | `/ativos/:id` | Delete asset |
+| GET | `/aportes` | List all contributions |
+| GET | `/aportes/:id` | Get contribution by id |
+| POST | `/aportes` | Record a buy/sell operation |
+| DELETE | `/aportes/:id` | Delete contribution |
+| GET | `/moedas` | List currencies |
+| GET | `/moedas/:symbol` | Get currency by symbol (e.g. `US$`) |
+| POST | `/moedas` | Create currency |
+| PATCH | `/moedas/:symbol` | Update currency (e.g. update exchange rate) |
+| DELETE | `/moedas/:symbol` | Delete currency |
+| GET | `/consolidado` | Portfolio summary grouped by asset category |
+
+A Postman collection covering the main routes is available at `pax-api.postman_collection.json`.
+
+## Data model
+
+**Ativo** — an investment asset identified by `ticker`. Holds aggregated `total` (BRL) and `qtdeCotas` (share count), updated automatically when aportes are recorded.
+
+**Aporte** — a single buy (`Compra`) or sell (`Venda`) operation on an ativo. If `moedaUtilizada` is not `R$`, the `valorOperacaoReais` is computed from the currency's `cotacaoAtual.compra` rate.
+
+**Moeda** — a currency with a `cotacaoAtual` object containing `compra` and `venda` rates against BRL.
+
+**Consolidado** — computed on request from the ativos collection; returns `patrimonio_total` (BRL) and a per-category breakdown with subtotals and percentage of portfolio.

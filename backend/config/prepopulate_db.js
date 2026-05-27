@@ -1,65 +1,46 @@
 const mongoose = require('mongoose');
-const Pet = mongoose.model('pets');
-const Vet = mongoose.model('vets');
-const Visit = mongoose.model('visits');
-const vetsData = require('./vets.json');
-const petsData = require('./pets.json');
-const visitData = require('./visits.json');
+const Ativo = mongoose.model('ativos');
+const Aporte = mongoose.model('aportes');
+const Moeda = mongoose.model('moedas');
+const ativosData = require('./ativos.json');
+const aportesData = require('./aportes.json');
+const moedasData = require('./moedas.json');
 
 const execute = async () => {
+  try {
+    // Drop existing data sequentially before inserting
+    await Ativo.remove({});
+    console.log('Ativos collection dropped');
+    await Aporte.remove({});
+    console.log('Aportes collection dropped');
+    await Moeda.remove({});
+    console.log('Moedas collection dropped');
 
-  //drop existing default collection.
-  await dropDefaultCollections();
+    // Insert ativos
+    console.log('Populating Ativos...');
+    for (const ativo of ativosData) {
+      await new Ativo({ ...ativo, _id: mongoose.Types.ObjectId(ativo.id) }).save();
+      console.log(`  Ativo created: ${ativo.ticker}`);
+    }
 
-  console.log('Populating Vets default values');
-  // Create Vets
-  vetsData.map((vet) => {
-    vet._id = mongoose.Types.ObjectId(vet.id);
-    new Vet(vet)
-      .save()
-      .then(() => {
-        console.log(`vet with VetId: ${vet._id} created successfully`);
-      });
-  });
+    // Insert aportes
+    console.log('Populating Aportes...');
+    for (const aporte of aportesData) {
+      await new Aporte({ ...aporte, _id: mongoose.Types.ObjectId(aporte.id) }).save();
+      console.log(`  Aporte created: ${aporte.id}`);
+    }
 
-  console.log('Populating Pets default values');
-  // Create Pets
-  petsData.map((pet) => {
-    pet._id = mongoose.Types.ObjectId(pet.id);
-    new Pet(pet)
-      .save()
-      .then(() => {
-        console.log(`pet with PetId: ${pet._id} created successfully`);
-      });
-  });
+    // Insert moedas
+    console.log('Populating Moedas...');
+    for (const moeda of moedasData) {
+      await new Moeda({ ...moeda, _id: mongoose.Types.ObjectId(moeda.id) }).save();
+      console.log(`  Moeda created: ${moeda.symbol}`);
+    }
 
-  console.log('Populating Visits default values');
-  // Create Visits
-  visitData.map((visit) => {
-    visit._id = mongoose.Types.ObjectId(visit.id);
-    visit.pet = mongoose.Types.ObjectId(visit.pet);
-    visit.vet = mongoose.Types.ObjectId(visit.vet);
-      new Visit(visit)
-        .save()
-        .then(() => {
-          console.log(`visit with visitId: ${visit.visitId} created successfully`);
-        });
-  });
-}
+    console.log('DB populated successfully');
+  } catch (err) {
+    console.error('prepopulate_db error:', err.message);
+  }
+};
 
-const dropDefaultCollections = () => {
-  //Erase old data: NOTE: Do not do this in production.
-  Vet.remove({}, () => {
-    console.log('Vets collections dropped!');
-  })
-  Pet.remove({}, () => {
-    console.log('Pets collections dropped!');
-  })
-  Visit.remove({}, () => {
-    console.log('Visits collections dropped!');
-  })
-}
-
-module.exports = {
-  execute,
-}
+module.exports = { execute };

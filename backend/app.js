@@ -2,16 +2,26 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const mongoose = require('mongoose');
 const cors = require('cors')
+const swaggerUi = require('swagger-ui-express')
+let swaggerFile = {}
+try { swaggerFile = require('./swagger-output.json') } catch (_) {}
 
 // Load Models
 require('./models/Visit');
 require('./models/Vet');
 require('./models/Pet');
+require('./models/Ativo');
+require('./models/Aporte');
+require('./models/Moeda');
 
 // Load Routes
 const visits = require('./routes/visits')
 const vets = require('./routes/vets')
 const pets = require('./routes/pets');
+const ativos = require('./routes/ativos');
+const aportes = require('./routes/aportes');
+const consolidado = require('./routes/consolidado');
+const moedas = require('./routes/moedas');
 
 const initDB = require('./config/prepopulate_db');
 
@@ -54,9 +64,15 @@ app.use(bodyParser.urlencoded({ extended: false }))
 app.use(bodyParser.json())
 
 //TODO: remove the cors() for production.
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerFile));
+
 app.use('/visits', cors(), visits);
 app.use('/vets', cors(), vets);
 app.use('/pets', cors(),pets);
+app.use('/ativos', cors(),ativos);
+app.use('/aportes', cors(),aportes);
+app.use('/consolidado', cors(),consolidado);
+app.use('/moedas', cors(),moedas);
 
 const port = process.env.PORT || 5000;
 

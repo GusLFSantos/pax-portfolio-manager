@@ -1,0 +1,58 @@
+[
+  {
+    "id": "5b9b4ef47a94e777077508ac",
+    "name": "Ambev",
+    "ticker": "ABEV3",
+    "type": {
+      "id": 1,
+      "name": "acao"
+    },
+    "total": 612.94, 
+    "porcentagemPatrimonio": 1.18,
+    "cotacaoAtual": 16.03,
+    "aportes":[],
+    "qtdeCotas": 38
+  },
+  {
+    "id": "5b9b4ef47a94e777077508ad",
+    "name": "B3",
+    "ticker": "B3SA3",
+    "type": {
+      "id": 1,
+      "name": "acao"
+    },
+    "total": 49.09, 
+    "porcentagemPatrimonio": 1.05,
+    "cotacaoAtual": 61.01,
+    "aportes":["5b9b4ef47a94e777077508ac"],
+    "qtdeCotas": 9
+  },
+  {
+    "id": "5b9b4ef47a94e777077508ae",
+    "name": "Fleury",
+    "ticker": "FLRY3",
+    "type": {
+      "id": 1,
+      "name": "acao"
+    },
+    "total": 1062.31, 
+    "porcentagemPatrimonio": 2.05,
+    "cotacaoAtual": 25.91,
+    "aportes": ["5b9b4ef47a94e777077508ae","5b9b4ef47a94e777077508af"],
+    "qtdeCotas": 41
+  },
+  {
+    "id": "5b9b4ef47a94e777077508af",
+    "name": "Verita",
+    "ticker": "VRTA11",
+    "type": {
+      "id": 1,
+      "name": "acao"
+    },
+    "total": 4009.09, 
+    "porcentagemPatrimonio": 9.05,
+    "cotacaoAtual": 115.01,
+    "aportes":[],
+    "qtdeCotas": 39
+  }
+]

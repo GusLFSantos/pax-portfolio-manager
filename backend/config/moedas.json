@@ -1,0 +1,11 @@
+[
+  {
+    "id": "5ffef591ebfd2c00208fcc16",
+    "name": "Dolar",
+    "symbol": "US$", 
+    "cotacaoAtual": {
+      "compra": "5.4584",
+      "venda": "5.2130"
+    }
+  }
+]

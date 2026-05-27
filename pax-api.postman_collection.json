@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "PAX Portfolio API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "ativo_id",
+      "value": "",
+      "description": "Paste the _id from POST /ativos before running aporte requests"
+    }
+  ],
+  "item": [
+    {
+      "name": "Moedas",
+      "item": [
+        {
+          "name": "Create moeda (US$)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/moedas",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dólar Americano\",\n  \"symbol\": \"US$\",\n  \"cotacaoAtual\": {\n    \"compra\": 5.20,\n    \"venda\": 5.25\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "List all moedas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/moedas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ativos",
+      "item": [
+        {
+          "name": "Create ativo (ITSA4)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/ativos",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Itaúsa\",\n  \"ticker\": \"ITSA4\",\n  \"type\": {\n    \"id\": 1,\n    \"name\": \"Ações\"\n  },\n  \"cotacaoAtual\": 9.50\n}"
+            }
+          }
+        },
+        {
+          "name": "List all ativos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ativos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aportes",
+      "item": [
+        {
+          "name": "Create aporte (Compra BRL)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/aportes",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidade\": 10,\n  \"valorOperacao\": 95.00,\n  \"moedaUtilizada\": \"R$\",\n  \"type\": {\n    \"id\": 1,\n    \"name\": \"Compra\"\n  },\n  \"data\": \"2021-01-12T00:00:00.000Z\",\n  \"ativo\": \"{{ativo_id}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List all aportes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/aportes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consolidado",
+      "item": [
+        {
+          "name": "Get portfolio summary",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/consolidado"
+          }
+        },
+        {
+          "name": "Get single ativo by ticker",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ativos/ITSA4"
+          }
+        }
+      ]
+    }
+  ]
+}

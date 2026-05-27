@@ -1,0 +1,50 @@
+[
+  {
+    "id": "5b9b4ef47a94e777077508ac",
+    "quantidade": 4,
+    "moedaUtilizada": "R$",
+    "valorOperacao": 20.00,
+    "type": {
+      "id": 1,
+      "name": "compra"
+    },
+    "data": "2020/09/15",  
+    "ativo": "5b9b4ef47a94e777077508ad"
+  },
+  {
+    "id": "5b9b4ef47a94e777077508ad",
+    "quantidade": 5,
+    "moedaUtilizada": "R$",
+    "valorOperacao": 25.09,
+    "type": {
+      "id": 1,
+      "name": "compra"
+    },
+    "data": "2020/09/15",  
+    "ativo": "5b9b4ef47a94e777077508ad"
+  },
+  {
+    "id": "5b9b4ef47a94e777077508ae",
+    "quantidade": 20,
+    "moedaUtilizada": "R$",
+    "valorOperacao": 562.09,
+    "type": {
+      "id": 1,
+      "name": "compra"
+    },
+    "data": "2020/09/15",  
+    "ativo": "5b9b4ef47a94e777077508ae"
+  },
+  {
+    "id": "5b9b4ef47a94e777077508af",
+    "quantidade": 21,
+    "moedaUtilizada": "R$",
+    "valorOperacao": 500.09,
+    "type": {
+      "id": 1,
+      "name": "compra"
+    },
+    "data": "2020/09/15",  
+    "ativo": "5b9b4ef47a94e777077508ae"
+  }
+]

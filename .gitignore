@@ -3,3 +3,10 @@ node_modules
 # IDE
 .idea
 *.iml
+
+# Financial data imports
+*.csv
+*.pdf
+
+# Generated
+backend/swagger-output.json
